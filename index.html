@@ -8,7 +8,7 @@ header{position:fixed;top:0;left:0;right:0;height:64px;z-index:200;display:flex;
 header img{height:48px;max-width:45vw;object-fit:contain}
 nav{display:flex;gap:6px}button{font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:6px 14px;cursor:pointer}
 nav button.on,button:hover:not(:disabled){background:#ffc21a}button:disabled{opacity:.4;cursor:default}
-main{padding:84px 16px 40px}[hidden]{display:none!important}
+main{padding:76px 12px 16px}[hidden]{display:none!important}
 /* CARTE : rectangulaire, coins du cadre non arrondis */
 .card{--type:#e03131;--soft:#fbe8e8;--dom:#8ab8f5;container-type:inline-size;aspect-ratio:1240/1748;background:var(--type);padding:1.4cqw;position:relative}
 .card.titre{--type:#2b9a1f;--soft:#e8f3e8}.card.album{--type:#2b4fcf;--soft:#e9ebf9}.card.tout_savoir{--type:#ffb300;--soft:#fdf5e3}
@@ -35,15 +35,15 @@ main{padding:84px 16px 40px}[hidden]{display:none!important}
 .bandeau{max-width:1500px;margin:34px auto 14px;padding:8px 20px;border:3px solid var(--ink);border-radius:14px;font-size:26px;font-weight:800;color:#fff;background:#e03131;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
 .bandeau small{font-size:15px;font-weight:700}.bandeau.titre{background:#2b9a1f}.bandeau.album{background:#2b4fcf}.bandeau.tout_savoir{background:#ffb300;color:var(--ink)}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;max-width:1500px;margin:0 auto}
-.pager{display:flex;justify-content:center;align-items:center;gap:16px;margin:20px 0}
+.pager{display:flex;justify-content:center;align-items:center;gap:30px;margin:10px 0 0}.pager button{padding:4px 11px;font-size:13px}#pi{font-size:12px;font-weight:700;min-width:70px;text-align:center}
 /* ALBUM : couverture puis pages de 12 cartes */
-.livre{max-width:1180px;margin:0 auto}
-.couv{min-height:620px;background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border-left:22px solid #2a0808;border-radius:6px 20px 20px 6px;box-shadow:8px 10px 24px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#f5c542;text-align:center;padding:30px}
-.couv img{width:min(70%,380px);background:#fff;border-radius:12px;padding:10px;border:4px solid #f5c542}.couv h2{margin:0;font-size:clamp(24px,4vw,40px);text-shadow:2px 2px #000}
-.feuille{background:#fffaf0;border:2px solid #cdb995;border-left:14px solid #cdb995;border-radius:4px 14px 14px 4px;box-shadow:6px 8px 20px #0003;padding:16px 18px 22px;transform-origin:left center;animation:av .6s ease}
-.feuille.ar{transform-origin:right center;animation:ar .6s ease}.feuille h3{margin:0 0 12px;text-align:center}
+.livre{--ch:calc((100dvh - 190px)/4);--cw:min(calc(var(--ch)*1240/1748),calc((100vw - 56px)/3));width:calc(3*var(--cw) + 42px);margin:0 auto}
+.couv{height:calc(4*(var(--cw)*1748/1240) + 42px);background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border-left:22px solid #2a0808;border-radius:6px 20px 20px 6px;box-shadow:8px 10px 24px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f5c542;text-align:center;padding:14px}
+.couv img{width:70%;background:#fff;border-radius:10px;padding:6px;border:3px solid #f5c542}.couv h2{margin:0;font-size:clamp(17px,5vw,30px);text-shadow:2px 2px #000}
+.feuille{background:#fffaf0;border:2px solid #cdb995;border-left:8px solid #cdb995;border-radius:3px 10px 10px 3px;box-shadow:4px 6px 14px #0003;padding:10px;transform-origin:left center;animation:av .6s ease}
+.feuille.ar{transform-origin:right center;animation:ar .6s ease}
 @keyframes av{from{transform:perspective(1800px) rotateY(-75deg);opacity:.2}}@keyframes ar{from{transform:perspective(1800px) rotateY(75deg);opacity:.2}}
-.g4{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.g4{display:grid;grid-template-columns:repeat(3,var(--cw));justify-content:center;gap:6px}
 #zoom{position:fixed;inset:0;background:#000b;z-index:300;display:flex;align-items:center;justify-content:center;padding:70px 12px 12px}#zoom .card{width:min(92vw,440px)}
 @media(max-width:1100px){.g5{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}}
@@ -53,7 +53,7 @@ main{padding:84px 16px 40px}[hidden]{display:none!important}
 <nav><button data-v="carrousel" class="on">Carrousel</button><button data-v="album">Album</button><button data-v="tout">Tout voir</button></nav></header>
 <main>
 <section id="carrousel" class="vue"><div class="rail"></div><div class="fl"><button id="gl">‹</button><button id="dr">›</button></div></section>
-<section id="album" class="vue" hidden><div id="livre" class="livre"></div><div class="pager"><button id="pa">‹ Page précédente</button><span id="pi"></span><button id="pn">Page suivante ›</button></div></section>
+<section id="album" class="vue" hidden><div id="livre" class="livre"></div><div class="pager"><button id="pa">‹ Précédent</button><span id="pi"></span><button id="pn">Suivant ›</button></div></section>
 <section id="tout" class="vue" hidden></section>
 </main><div id="zoom" hidden></div>
 <script>
@@ -93,7 +93,7 @@ $('#gl').onclick=()=>rail.scrollBy({left:-236,behavior:'smooth'});$('#dr').oncli
 let pg=-1;const PP=12,NP=Math.ceil(C.length/PP);
 function livre(dir){const b=$('#livre');
  if(pg<0){b.innerHTML=`<div class="couv"><img src="images/logo.png" alt=""><h2>Collection de cartes<br>spéciale musique</h2><button id="ouvrir">Ouvrir l'album</button></div>`;$('#ouvrir').onclick=()=>go(0)}
- else{b.innerHTML=`<div class="feuille ${dir}"><h3>Page ${pg+1} / ${NP}</h3><div class="g4"></div></div>`;b.querySelector('.g4').append(...C.slice(pg*PP,pg*PP+PP).map(carte))}
+ else{b.innerHTML=`<div class="feuille ${dir}"><div class="g4"></div></div>`;b.querySelector('.g4').append(...C.slice(pg*PP,pg*PP+PP).map(carte))}
  $('#pa').disabled=pg<0;$('#pn').disabled=pg>=NP-1;$('#pi').textContent=pg<0?'Couverture':`Page ${pg+1} / ${NP}`}
 function go(n){const d=n>pg?'av':'ar';pg=n;livre(d);scrollTo(0,0)}
 $('#pa').onclick=()=>go(pg-1);$('#pn').onclick=()=>go(pg+1);
