@@ -40,10 +40,11 @@ main{padding:76px 12px 16px}[hidden]{display:none!important}
 .livre{--ch:calc((100dvh - 190px)/4);--cw:min(calc(var(--ch)*1240/1748),calc((100vw - 56px)/3));width:calc(3*var(--cw) + 42px);margin:0 auto}
 .couv{height:calc(4*(var(--cw)*1748/1240) + 42px);background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border-left:22px solid #2a0808;border-radius:6px 20px 20px 6px;box-shadow:8px 10px 24px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f5c542;text-align:center;padding:14px}
 .couv img{width:70%;background:#fff;border-radius:10px;padding:6px;border:3px solid #f5c542}.couv h2{margin:0;font-size:clamp(17px,5vw,30px);text-shadow:2px 2px #000}
-.feuille{background:#fffaf0;border:2px solid #cdb995;border-left:8px solid #cdb995;border-radius:3px 10px 10px 3px;box-shadow:4px 6px 14px #0003;padding:10px;transform-origin:left center;animation:av .6s ease}
-.feuille.ar{transform-origin:right center;animation:ar .6s ease}
-@keyframes av{from{transform:perspective(1800px) rotateY(-75deg);opacity:.2}}@keyframes ar{from{transform:perspective(1800px) rotateY(75deg);opacity:.2}}
-.g4{display:grid;grid-template-columns:repeat(3,var(--cw));justify-content:center;gap:6px}
+.feuille{background:#fffaf0;border:2px solid #cdb995;border-left:8px solid #cdb995;border-radius:3px 10px 10px 3px;box-shadow:4px 6px 14px #0003;padding:10px}
+.vide{aspect-ratio:1240/1748;border:2px dashed #cdb995;border-radius:4px;background:#cdb9951f}.livre{position:relative;perspective:1800px}
+.vol{position:absolute;inset:0;z-index:5;transform-origin:left center;backface-visibility:hidden;pointer-events:none;box-shadow:0 0 40px #0007;animation:.75s ease-in-out both}.vol.av{animation-name:pav}.vol.ar{animation-name:par}
+@keyframes pav{to{transform:rotateY(-105deg)}}@keyframes par{from{transform:rotateY(-105deg)}}
+.g4{display:grid;grid-template-columns:repeat(3,var(--cw));grid-template-rows:repeat(4,calc(var(--cw)*1748/1240));justify-content:center;gap:6px}
 #zoom{position:fixed;inset:0;background:#000b;z-index:300;display:flex;align-items:center;justify-content:center;padding:70px 12px 12px}#zoom .card{width:min(92vw,440px)}
 @media(max-width:1100px){.g5{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}}
@@ -90,12 +91,19 @@ let tk;rail.addEventListener('scroll',()=>{cancelAnimationFrame(tk);tk=requestAn
 rail.onclick=e=>{const k=e.target.closest('.card');if(k)k.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 $('#gl').onclick=()=>rail.scrollBy({left:-236,behavior:'smooth'});$('#dr').onclick=()=>rail.scrollBy({left:236,behavior:'smooth'});
 /* album : couverture + pages de 12 cartes */
-let pg=-1;const PP=12,NP=Math.ceil(C.length/PP);
-function livre(dir){const b=$('#livre');
- if(pg<0){b.innerHTML=`<div class="couv"><img src="images/logo.png" alt=""><h2>Collection de cartes<br>spéciale musique</h2><button id="ouvrir">Ouvrir l'album</button></div>`;$('#ouvrir').onclick=()=>go(0)}
- else{b.innerHTML=`<div class="feuille ${dir}"><div class="g4"></div></div>`;b.querySelector('.g4').append(...C.slice(pg*PP,pg*PP+PP).map(carte))}
- $('#pa').disabled=pg<0;$('#pn').disabled=pg>=NP-1;$('#pi').textContent=pg<0?'Couverture':`Page ${pg+1} / ${NP}`}
-function go(n){const d=n>pg?'av':'ar';pg=n;livre(d);scrollTo(0,0)}
+let pg=-1,occ=false;const PP=12,NP=Math.ceil(C.length/PP);
+function vue(n){const e=document.createElement('div');
+ if(n<0){e.className='couv';e.innerHTML=`<img src="images/logo.png" alt=""><h2>Collection de cartes<br>spéciale musique</h2><button>Ouvrir l'album</button>`;e.querySelector('button').onclick=()=>go(0)}
+ else{e.className='feuille';e.innerHTML='<div class="g4"></div>';const l=C.slice(n*PP,n*PP+PP).map(carte);
+  while(l.length<PP){const v=document.createElement('div');v.className='vide';l.push(v)} // pages incomplètes : emplacements vides, même format
+  e.firstChild.append(...l)}
+ return e}
+function maj(){$('#pa').disabled=pg<0||occ;$('#pn').disabled=pg>=NP-1||occ;$('#pi').textContent=pg<0?'Couverture':`Page ${pg+1} / ${NP}`}
+function go(n){if(occ)return;const b=$('#livre'),old=b.firstElementChild,nv=vue(n),av=n>pg;pg=n;
+ if(!old){b.append(nv);maj();return}
+ occ=true;const ov=av?old:nv;ov.classList.add('vol',av?'av':'ar');av?b.replaceChildren(nv,old):b.replaceChildren(old,nv);maj();scrollTo(0,0);
+ const fin=()=>{if(!occ)return;occ=false;old.remove();ov.classList.remove('vol','av','ar');maj()};
+ ov.addEventListener('animationend',fin,{once:true});setTimeout(fin,1000)}
 $('#pa').onclick=()=>go(pg-1);$('#pn').onclick=()=>go(pg+1);
 /* tout voir : un bandeau par thème, 5 cartes par rangée, tout affiché */
 function tout(){const s=$('#tout');['artiste','titre','album','tout_savoir'].forEach(t=>{const L=C.filter(c=>c.type===t);if(!L.length)return;
@@ -104,7 +112,7 @@ function tout(){const s=$('#tout');['artiste','titre','album','tout_savoir'].for
 /* zoom au clic (album et tout voir) */
 document.addEventListener('click',e=>{const z=$('#zoom'),k=e.target.closest('.g4 .card,.g5 .card');
  if(k){z.replaceChildren(k.cloneNode(true));z.hidden=false}else if(!z.hidden)z.hidden=true});
-const init={album:()=>livre('av'),tout};
+const init={album:()=>{$('#livre').append(vue(-1));maj()},tout};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.vue').forEach(v=>v.hidden=v.id!==b.dataset.v);
