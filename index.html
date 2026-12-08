@@ -46,16 +46,42 @@ main{padding:76px 12px 16px}[hidden]{display:none!important}
 @keyframes pav{to{transform:rotateY(-105deg)}}@keyframes par{from{transform:rotateY(-105deg)}}
 .g4{display:grid;grid-template-columns:repeat(3,var(--cw));grid-template-rows:repeat(4,calc(var(--cw)*1748/1240));justify-content:center;gap:6px}
 #zoom{position:fixed;inset:0;background:#000b;z-index:300;display:flex;align-items:center;justify-content:center;padding:70px 12px 12px}#zoom .card{width:min(92vw,440px)}
+/* JEU : boosters */
+.jeu-top{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}button.danger{background:#e03131;color:#fff}button.danger:hover:not(:disabled){background:#b02525}
+.boosters{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.booster{width:170px;aspect-ratio:3/4.2;border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;cursor:pointer;box-shadow:4px 6px 0 #0003;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));transition:transform .2s}
+.booster:hover{transform:translateY(-6px) rotate(-1.5deg)}.booster i{font-style:normal;font-size:64px;line-height:1;text-shadow:2px 2px #fff8}.booster span{font-size:20px}.booster small{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.b4{--c:#cd7f32}.b10{--c:#c9ced6}.b20{--c:#ffc21a}
+.secoue{animation:sec .65s}@keyframes sec{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
+.tirage{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:14px;max-width:calc(var(--n,5)*270px);margin:16px auto}
+.slot{perspective:900px;position:relative}.flip{position:relative;aspect-ratio:1240/1748;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}.flip.on{transform:rotateY(180deg);cursor:zoom-in}
+.dos,.face{position:absolute;inset:0;backface-visibility:hidden}.face{transform:rotateY(180deg)}.face .card{width:100%}
+.dos{background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border:3px solid #f5c542;border-radius:6px;display:flex;align-items:center;justify-content:center}.dos img{width:70%;background:#fff;border-radius:8px;padding:4px}
+.nv{position:absolute;top:4px;right:4px;z-index:3;background:#2b9a1f;color:#fff;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;border:2px solid var(--ink);transform:rotate(6deg)}
+.nb{position:absolute;bottom:2cqw;right:3cqw;background:var(--ink);color:#fff;font-weight:800;font-size:5cqw;padding:0 3cqw;border-radius:3cqw;z-index:2}
+#coll-z{margin-top:20px}#coll-z p{grid-column:1/-1;text-align:center;font-weight:700}
+#conf{position:fixed;inset:0;z-index:400;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}.box{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:20px;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px}.box p{margin:0;font-weight:700}
 @media(max-width:1100px){.g5{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:560px){.g5{grid-template-columns:repeat(2,1fr)}header img{height:38px}nav button{padding:5px 9px;font-size:13px}.bandeau{font-size:20px}}
+@media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}.tirage{grid-template-columns:repeat(min(var(--n,5),3),1fr)}}
+@media(max-width:560px){.g5{grid-template-columns:repeat(2,1fr)}header img{height:38px;max-width:26vw}nav{gap:4px}nav button{padding:5px 8px;font-size:12px}.tirage{grid-template-columns:repeat(min(var(--n,5),2),1fr)}.bandeau{font-size:20px}}
 </style></head><body>
 <header><img src="images/logo.png" alt="Collection de cartes spéciale musique">
-<nav><button data-v="carrousel" class="on">Carrousel</button><button data-v="album">Album</button><button data-v="tout">Tout voir</button></nav></header>
+<nav><button data-v="carrousel" class="on">Carrousel</button><button data-v="album">Album</button><button data-v="tout">Tout voir</button><button data-v="jeu">Jeu</button></nav></header>
 <main>
 <section id="carrousel" class="vue"><div class="rail"></div><div class="fl"><button id="gl">‹</button><button id="dr">›</button></div></section>
 <section id="album" class="vue" hidden><div id="livre" class="livre"></div><div class="pager"><button id="pa">‹ Précédent</button><span id="pi"></span><button id="pn">Suivant ›</button></div></section>
 <section id="tout" class="vue" hidden></section>
+<section id="jeu" class="vue" hidden>
+ <div class="jeu-top"><b id="compte"></b><button id="coll">Ma collection</button><button id="reset" class="danger">Réinitialiser</button></div>
+ <div id="boosters" class="boosters">
+  <div class="booster b4" data-n="4"><small>Booster</small><i>4</i><span>cartes</span></div>
+  <div class="booster b10" data-n="10"><small>Booster</small><i>10</i><span>cartes</span></div>
+  <div class="booster b20" data-n="20"><small>Booster</small><i>20</i><span>cartes</span></div>
+ </div>
+ <div id="zone" hidden><div class="jeu-top"><b id="zone-t"></b><button id="tous">Tout retourner</button><button id="autre">Autre booster</button></div><div id="tirage" class="tirage"></div></div>
+ <div id="coll-z" class="g5" hidden></div>
+</section>
+<div id="conf" hidden><div class="box"><p>Réinitialiser la collection ? Toutes les cartes débloquées seront perdues.</p><button id="oui" class="danger">Oui, tout effacer</button><button id="non">Annuler</button></div></div>
 </main><div id="zoom" hidden></div>
 <script>
 /* DONNÉES DES CARTES (scores, textes, images) */
@@ -110,11 +136,34 @@ function tout(){const s=$('#tout');['artiste','titre','album','tout_savoir'].for
  const w=document.createElement('div');w.innerHTML=`<div class="bandeau ${t}">${NOM[t]}<small>${T[t].plage} · ${L.length} carte${L.length>1?'s':''}</small></div><div class="g5"></div>`;
  w.querySelector('.g5').append(...L.map(carte));s.append(...w.children)})}
 /* zoom au clic (album et tout voir) */
-document.addEventListener('click',e=>{const z=$('#zoom'),k=e.target.closest('.g4 .card,.g5 .card');
+document.addEventListener('click',e=>{const z=$('#zoom'),k=e.target.closest('.g4 .card,.g5 .card,.tirage .on .card');
  if(k){z.replaceChildren(k.cloneNode(true));z.hidden=false}else if(!z.hidden)z.hidden=true});
+/* jeu : boosters (4 / 10 / 20 cartes), cartes débloquées sauvegardées dans localStorage */
+const KEY='cartes-musique-debloquees';
+const lire=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
+const ecrire=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
+function majJeu(){$('#compte').textContent=`${Object.keys(lire()).length} / ${C.length} cartes débloquées`;if(!$('#coll-z').hidden)collection()}
+function collection(){const o=lire(),L=C.filter(c=>o[c.numero]);
+ $('#coll-z').replaceChildren(...(L.length?L.map(c=>{const e=carte(c);if(o[c.numero]>1)e.insertAdjacentHTML('beforeend',`<span class="nb">×${o[c.numero]}</span>`);return e}):[Object.assign(document.createElement('p'),{textContent:"Aucune carte débloquée pour l'instant."})]))}
+function ouvrir(n,tile){tile.classList.add('secoue');
+ setTimeout(()=>{tile.classList.remove('secoue');const o=lire(),pool=[...C];
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const slots=pool.slice(0,n).map(c=>{const neuf=!o[c.numero];o[c.numero]=(o[c.numero]||0)+1;
+   const s=document.createElement('div');s.className='slot';s.innerHTML='<div class="flip"><div class="dos"><img src="images/logo.png" alt=""></div><div class="face"></div></div>';
+   s.querySelector('.face').append(carte(c));if(neuf)s.querySelector('.face').insertAdjacentHTML('beforeend','<span class="nv">NOUVEAU</span>');
+   s.onclick=()=>s.querySelector('.flip').classList.add('on');return s});
+  ecrire(o);const t=$('#tirage');t.style.setProperty('--n',Math.min(n,5));t.replaceChildren(...slots);
+  $('#zone-t').textContent=`Booster de ${n} cartes`;$('#boosters').hidden=true;$('#zone').hidden=false;majJeu()},650)}
+document.querySelectorAll('.booster').forEach(t=>t.onclick=()=>ouvrir(+t.dataset.n,t));
+$('#tous').onclick=()=>document.querySelectorAll('#tirage .flip').forEach((f,i)=>setTimeout(()=>f.classList.add('on'),i*120));
+$('#autre').onclick=()=>{$('#zone').hidden=true;$('#boosters').hidden=false};
+$('#coll').onclick=()=>{const z=$('#coll-z');z.hidden=!z.hidden;$('#coll').textContent=z.hidden?'Ma collection':'Masquer la collection';if(!z.hidden)collection()};
+$('#reset').onclick=()=>$('#conf').hidden=false;$('#non').onclick=()=>$('#conf').hidden=true;
+$('#oui').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#conf').hidden=true;$('#zone').hidden=true;$('#boosters').hidden=false;majJeu()};
+majJeu();
 const init={album:()=>{$('#livre').append(vue(-1));maj()},tout};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.vue').forEach(v=>v.hidden=v.id!==b.dataset.v);
- const v=b.dataset.v;if(init[v]){init[v]();delete init[v]}if(v==='carrousel')fx()});
+ const v=b.dataset.v;if(init[v]){init[v]();delete init[v]}if(v==='carrousel')fx();if(v==='jeu')majJeu()});
 </script></body></html>
