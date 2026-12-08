@@ -35,9 +35,9 @@ main{padding:76px 12px 16px}[hidden]{display:none!important}
 .bandeau{max-width:1500px;margin:34px auto 14px;padding:8px 20px;border:3px solid var(--ink);border-radius:14px;font-size:26px;font-weight:800;color:#fff;background:#e03131;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
 .bandeau small{font-size:15px;font-weight:700}.bandeau.titre{background:#2b9a1f}.bandeau.album{background:#2b4fcf}.bandeau.tout_savoir{background:#ffb300;color:var(--ink)}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;max-width:1500px;margin:0 auto}
-.pager{display:flex;justify-content:center;align-items:center;gap:30px;margin:10px 0 0}.pager button{padding:4px 11px;font-size:13px}#pi{font-size:12px;font-weight:700;min-width:70px;text-align:center}
+.pager{display:flex;justify-content:center;align-items:center;gap:30px;margin:10px 0 0}.pager button{padding:4px 11px;font-size:13px}#pi,#pi2{font-size:12px;font-weight:700;min-width:70px;text-align:center}
 /* ALBUM : couverture puis pages de 12 cartes */
-.livre{--ch:calc((100dvh - 190px)/4);--cw:min(calc(var(--ch)*1240/1748),calc((100vw - 56px)/3));width:calc(3*var(--cw) + 42px);margin:0 auto}
+.livre{--ch:calc((100dvh - var(--off,190px))/4);--cw:min(calc(var(--ch)*1240/1748),calc((100vw - 56px)/3));width:calc(3*var(--cw) + 42px);margin:0 auto}
 .couv{height:calc(4*(var(--cw)*1748/1240) + 42px);background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border-left:22px solid #2a0808;border-radius:6px 20px 20px 6px;box-shadow:8px 10px 24px #0005;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f5c542;text-align:center;padding:14px}
 .couv img{width:70%;background:#fff;border-radius:10px;padding:6px;border:3px solid #f5c542}.couv h2{margin:0;font-size:clamp(17px,5vw,30px);text-shadow:2px 2px #000}
 .feuille{background:#fffaf0;border:2px solid #cdb995;border-left:8px solid #cdb995;border-radius:3px 10px 10px 3px;box-shadow:4px 6px 14px #0003;padding:10px}
@@ -46,24 +46,40 @@ main{padding:76px 12px 16px}[hidden]{display:none!important}
 @keyframes pav{to{transform:rotateY(-105deg)}}@keyframes par{from{transform:rotateY(-105deg)}}
 .g4{display:grid;grid-template-columns:repeat(3,var(--cw));grid-template-rows:repeat(4,calc(var(--cw)*1748/1240));justify-content:center;gap:6px}
 #zoom{position:fixed;inset:0;background:#000b;z-index:300;display:flex;align-items:center;justify-content:center;padding:70px 12px 12px}#zoom .card{width:min(92vw,440px)}
-/* JEU : boosters */
-.jeu-top{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}button.danger{background:#e03131;color:#fff}button.danger:hover:not(:disabled){background:#b02525}
-.boosters{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:26px 0}
-.booster{width:170px;aspect-ratio:3/4.2;border:3px solid var(--ink);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;cursor:pointer;box-shadow:4px 6px 0 #0003;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));transition:transform .2s}
-.booster:hover{transform:translateY(-6px) rotate(-1.5deg)}.booster i{font-style:normal;font-size:64px;line-height:1;text-shadow:2px 2px #fff8}.booster span{font-size:20px}.booster small{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.b4{--c:#cd7f32}.b10{--c:#c9ced6}.b20{--c:#ffc21a}
-.secoue{animation:sec .65s}@keyframes sec{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
-.tirage{display:grid;grid-template-columns:repeat(var(--n,5),1fr);gap:14px;max-width:calc(var(--n,5)*270px);margin:16px auto}
-.slot{perspective:900px;position:relative}.flip{position:relative;aspect-ratio:1240/1748;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}.flip.on{transform:rotateY(180deg);cursor:zoom-in}
-.dos,.face{position:absolute;inset:0;backface-visibility:hidden}.face{transform:rotateY(180deg)}.face .card{width:100%}
-.dos{background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border:3px solid #f5c542;border-radius:6px;display:flex;align-items:center;justify-content:center}.dos img{width:70%;background:#fff;border-radius:8px;padding:4px}
-.nv{position:absolute;top:4px;right:4px;z-index:3;background:#2b9a1f;color:#fff;font-weight:800;font-size:10px;padding:1px 6px;border-radius:6px;border:2px solid var(--ink);transform:rotate(6deg)}
+#livre2{--off:236px}
+/* JEU */
+.jeu-top{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0 8px}.jeu-top button{padding:4px 12px;font-size:13px}.jeu-top button.on{background:#ffc21a}
+button.danger{background:#e03131;color:#fff}button.danger:hover:not(:disabled){background:#b02525}
+.stats{max-width:620px;margin:6px auto;background:#fff;border:3px solid var(--ink);border-radius:12px;padding:8px 12px;display:grid;grid-template-columns:repeat(2,1fr);gap:3px 16px;font-size:12.5px}.stats div{display:flex;justify-content:space-between;gap:6px}.stats b{font-weight:800}
+.barre{grid-column:1/-1;height:12px;border:2px solid var(--ink);border-radius:8px;background:#eee;overflow:hidden;margin:3px 0}.barre i{display:block;height:100%;background:linear-gradient(90deg,#ffc21a,#2b9a1f)}
+.boosters{display:flex;flex-wrap:nowrap;gap:2.5vw;justify-content:center;margin:18px auto;max-width:640px}
+.booster{--c:#cd7f32;position:relative;overflow:hidden;container-type:inline-size;flex:1 1 0;min-width:0;max-width:200px;aspect-ratio:3/4.6;border:3px solid var(--ink);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;cursor:pointer;font-weight:800;text-align:center;box-shadow:3px 5px 0 #0003;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 65%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 55%,#000));transition:transform .2s}
+.booster:hover{transform:translateY(-5px) rotate(-1.5deg)}.b10{--c:#aab2bd}.b20{--c:#f2b705}
+.booster::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#fff8 48%,transparent 60%);transform:translateX(-130%);animation:br 3.6s infinite}@keyframes br{55%,100%{transform:translateX(130%)}}
+.booster .haut,.booster .bas{position:absolute;left:0;right:0;height:7cqw;background:repeating-linear-gradient(90deg,#0005 0 4px,#0002 4px 8px),color-mix(in srgb,var(--c) 60%,#000);z-index:2}.booster .haut{top:0;border-bottom:2px solid #0007}.booster .bas{bottom:0;border-top:2px solid #0007}
+.booster img{width:58cqw;background:#fff;border-radius:6px;padding:2px;border:2px solid var(--ink);margin-top:6cqw}.booster i{font-style:normal;font-size:44cqw;line-height:.9;text-shadow:2px 2px #fff9}.booster span{font-size:15cqw}
+.booster b{font-size:11cqw;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:1cqw 6cqw;border-radius:99px;margin-bottom:8cqw}
+#stage{max-width:620px;margin:0 auto}.ouv{position:relative;display:flex;justify-content:center;padding:40px 0}
+.booster.grand{flex:none;width:min(58vw,230px);cursor:default;animation:ap .35s both}.booster.grand:hover{transform:none}
+@keyframes ap{from{transform:scale(.3);opacity:0}}
+.booster.secoue{animation:sec .85s}@keyframes sec{12%{transform:rotate(-9deg)}28%{transform:rotate(9deg)}44%{transform:rotate(-7deg) scale(1.05)}60%{transform:rotate(7deg) scale(1.08)}80%{transform:rotate(-4deg) scale(1.1)}}
+.booster.dechire{animation:disp .55s .1s forwards}@keyframes disp{to{opacity:0;transform:scale(1.15)}}.booster.dechire .haut{animation:dech .5s forwards}@keyframes dech{to{transform:translateY(-260%) rotate(-18deg);opacity:0}}
+.flash{position:absolute;inset:-20px;background:radial-gradient(circle,#fff 0,#ffe27a 30%,transparent 65%);opacity:0;pointer-events:none}.flash.on{animation:fl .6s}@keyframes fl{30%{opacity:1}100%{opacity:0}}
+.pile-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 20px}
+.pile{position:relative;isolation:isolate;perspective:1000px;width:min(72vw,300px);aspect-ratio:1240/1748;cursor:pointer;margin:0 14px 12px 0}
+.pile::before,.pile::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#7a1f1f,#3b0d0d);border:3px solid #f5c542;border-radius:4px;z-index:-1;display:none}
+.pile.r1::before{display:block;transform:translate(7px,7px) rotate(1.5deg)}.pile.r2::after{display:block;transform:translate(14px,13px) rotate(3deg)}
+.pile .card{position:absolute;inset:0;width:100%;height:100%}.pile .nxt{z-index:1}.pile .cur{z-index:2;transition:transform .32s ease-in,opacity .32s}.pile .cur.fl1{animation:fin .45s}
+.pile .cur.part{transform:translateX(130%) rotate(18deg);opacity:0}@keyframes fin{from{transform:rotateY(-90deg) scale(.9);opacity:0}}
+.lab b{display:inline-block;padding:4px 18px;border:3px solid var(--ink);border-radius:99px;font-size:18px;font-weight:800}.lab .neuf{background:#2b9a1f;color:#fff}.lab .dbl{background:#ffb300}
+.pile-ctr{display:flex;gap:14px;align-items:center;font-weight:700;font-size:14px}.pile-ctr button{padding:3px 10px;font-size:12px}
+.fin{text-align:center;padding:20px 0}.fin h3{font-size:26px;margin:0 0 6px}.fin p{margin:0 0 14px;font-weight:700}
+.card.lock{opacity:.14;filter:grayscale(1);pointer-events:none}
 .nb{position:absolute;bottom:2cqw;right:3cqw;background:var(--ink);color:#fff;font-weight:800;font-size:5cqw;padding:0 3cqw;border-radius:3cqw;z-index:2}
-#coll-z{margin-top:20px}#coll-z p{grid-column:1/-1;text-align:center;font-weight:700}
 #conf{position:fixed;inset:0;z-index:400;background:#000a;display:flex;align-items:center;justify-content:center;padding:20px}.box{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:20px;max-width:340px;text-align:center;display:flex;flex-direction:column;gap:12px}.box p{margin:0;font-weight:700}
 @media(max-width:1100px){.g5{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}.tirage{grid-template-columns:repeat(min(var(--n,5),3),1fr)}}
-@media(max-width:560px){.g5{grid-template-columns:repeat(2,1fr)}header img{height:38px;max-width:26vw}nav{gap:4px}nav button{padding:5px 8px;font-size:12px}.tirage{grid-template-columns:repeat(min(var(--n,5),2),1fr)}.bandeau{font-size:20px}}
+@media(max-width:860px){.g5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.g5{grid-template-columns:repeat(2,1fr)}header img{height:38px;max-width:26vw}nav{gap:4px}nav button{padding:5px 8px;font-size:12px}.bandeau{font-size:20px}}
 </style></head><body>
 <header><img src="images/logo.png" alt="Collection de cartes spéciale musique">
 <nav><button data-v="carrousel" class="on">Carrousel</button><button data-v="album">Album</button><button data-v="tout">Tout voir</button><button data-v="jeu">Jeu</button></nav></header>
@@ -72,14 +88,17 @@ main{padding:76px 12px 16px}[hidden]{display:none!important}
 <section id="album" class="vue" hidden><div id="livre" class="livre"></div><div class="pager"><button id="pa">‹ Précédent</button><span id="pi"></span><button id="pn">Suivant ›</button></div></section>
 <section id="tout" class="vue" hidden></section>
 <section id="jeu" class="vue" hidden>
- <div class="jeu-top"><b id="compte"></b><button id="coll">Ma collection</button><button id="reset" class="danger">Réinitialiser</button></div>
- <div id="boosters" class="boosters">
-  <div class="booster b4" data-n="4"><small>Booster</small><i>4</i><span>cartes</span></div>
-  <div class="booster b10" data-n="10"><small>Booster</small><i>10</i><span>cartes</span></div>
-  <div class="booster b20" data-n="20"><small>Booster</small><i>20</i><span>cartes</span></div>
+ <div class="jeu-top"><button class="on" data-j="boost">Boosters</button><button data-j="coll">Collection</button><button id="reset" class="danger">Réinitialiser</button></div>
+ <div id="j-boost">
+  <div id="stats" class="stats"></div>
+  <div id="boosters" class="boosters">
+   <div class="booster b4" data-n="4"><em class="haut"></em><img src="images/logo.png" alt=""><i>4</i><span>cartes</span><b>Bronze</b><em class="bas"></em></div>
+   <div class="booster b10" data-n="10"><em class="haut"></em><img src="images/logo.png" alt=""><i>10</i><span>cartes</span><b>Argent</b><em class="bas"></em></div>
+   <div class="booster b20" data-n="20"><em class="haut"></em><img src="images/logo.png" alt=""><i>20</i><span>cartes</span><b>Or</b><em class="bas"></em></div>
+  </div>
+  <div id="stage" hidden></div>
  </div>
- <div id="zone" hidden><div class="jeu-top"><b id="zone-t"></b><button id="tous">Tout retourner</button><button id="autre">Autre booster</button></div><div id="tirage" class="tirage"></div></div>
- <div id="coll-z" class="g5" hidden></div>
+ <div id="j-coll" hidden><div id="livre2" class="livre"></div><div class="pager"><button id="pa2">‹ Précédent</button><span id="pi2"></span><button id="pn2">Suivant ›</button></div></div>
 </section>
 <div id="conf" hidden><div class="box"><p>Réinitialiser la collection ? Toutes les cartes débloquées seront perdues.</p><button id="oui" class="danger">Oui, tout effacer</button><button id="non">Annuler</button></div></div>
 </main><div id="zoom" hidden></div>
@@ -116,54 +135,70 @@ function fx(){const r=rail.getBoundingClientRect(),cx=r.left+r.width/2;
 let tk;rail.addEventListener('scroll',()=>{cancelAnimationFrame(tk);tk=requestAnimationFrame(fx)});addEventListener('resize',fx);addEventListener('load',fx);fx();
 rail.onclick=e=>{const k=e.target.closest('.card');if(k)k.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})};
 $('#gl').onclick=()=>rail.scrollBy({left:-236,behavior:'smooth'});$('#dr').onclick=()=>rail.scrollBy({left:236,behavior:'smooth'});
-/* album : couverture + pages de 12 cartes */
-let pg=-1,occ=false;const PP=12,NP=Math.ceil(C.length/PP);
-function vue(n){const e=document.createElement('div');
- if(n<0){e.className='couv';e.innerHTML=`<img src="images/logo.png" alt=""><h2>Collection de cartes<br>spéciale musique</h2><button>Ouvrir l'album</button>`;e.querySelector('button').onclick=()=>go(0)}
- else{e.className='feuille';e.innerHTML='<div class="g4"></div>';const l=C.slice(n*PP,n*PP+PP).map(carte);
-  while(l.length<PP){const v=document.createElement('div');v.className='vide';l.push(v)} // pages incomplètes : emplacements vides, même format
-  e.firstChild.append(...l)}
- return e}
-function maj(){$('#pa').disabled=pg<0||occ;$('#pn').disabled=pg>=NP-1||occ;$('#pi').textContent=pg<0?'Couverture':`Page ${pg+1} / ${NP}`}
-function go(n){if(occ)return;const b=$('#livre'),old=b.firstElementChild,nv=vue(n),av=n>pg;pg=n;
- if(!old){b.append(nv);maj();return}
- occ=true;const ov=av?old:nv;ov.classList.add('vol',av?'av':'ar');av?b.replaceChildren(nv,old):b.replaceChildren(old,nv);maj();scrollTo(0,0);
- const fin=()=>{if(!occ)return;occ=false;old.remove();ov.classList.remove('vol','av','ar');maj()};
- ov.addEventListener('animationend',fin,{once:true});setTimeout(fin,1000)}
-$('#pa').onclick=()=>go(pg-1);$('#pn').onclick=()=>go(pg+1);
+ /* livre : couverture + pages de 12 cartes (album et collection) */
+const PP=12;
+function livreMaker(rs,pas,pns,pis,mk,cov,extra=()=>''){
+ const root=$(rs),pa=$(pas),pn=$(pns),pi=$(pis),NP=Math.ceil(C.length/PP);let pg=-1,occ=false;
+ function vue(n){const e=document.createElement('div');
+  if(n<0){e.className='couv';e.innerHTML=`<img src="images/logo.png" alt=""><h2>${cov[0]}</h2><button>${cov[1]}</button>`;e.querySelector('button').onclick=()=>go(0)}
+  else{e.className='feuille';e.innerHTML='<div class="g4"></div>';const l=C.slice(n*PP,n*PP+PP).map(mk);
+   while(l.length<PP){const v=document.createElement('div');v.className='vide';l.push(v)}e.firstChild.append(...l)}
+  return e}
+ function maj(){pa.disabled=pg<0||occ;pn.disabled=pg>=NP-1||occ;pi.textContent=(pg<0?'Couverture':`Page ${pg+1} / ${NP}`)+extra()}
+ function go(n){if(occ)return;const old=root.firstElementChild,nv=vue(n),av=n>pg;pg=n;
+  if(!old){root.append(nv);maj();return}
+  occ=true;const ov=av?old:nv;ov.classList.add('vol',av?'av':'ar');av?root.replaceChildren(nv,old):root.replaceChildren(old,nv);maj();scrollTo(0,0);
+  const fin=()=>{if(!occ)return;occ=false;old.remove();ov.classList.remove('vol','av','ar');maj()};
+  ov.addEventListener('animationend',fin,{once:true});setTimeout(fin,1000)}
+ pa.onclick=()=>go(pg-1);pn.onclick=()=>go(pg+1);
+ return{init(){pg=-1;occ=false;root.replaceChildren(vue(-1));maj()}}}
+const alb=livreMaker('#livre','#pa','#pn','#pi',carte,['Collection de cartes<br>spéciale musique',"Ouvrir l'album"]);
 /* tout voir : un bandeau par thème, 5 cartes par rangée, tout affiché */
 function tout(){const s=$('#tout');['artiste','titre','album','tout_savoir'].forEach(t=>{const L=C.filter(c=>c.type===t);if(!L.length)return;
  const w=document.createElement('div');w.innerHTML=`<div class="bandeau ${t}">${NOM[t]}<small>${T[t].plage} · ${L.length} carte${L.length>1?'s':''}</small></div><div class="g5"></div>`;
  w.querySelector('.g5').append(...L.map(carte));s.append(...w.children)})}
 /* zoom au clic (album et tout voir) */
-document.addEventListener('click',e=>{const z=$('#zoom'),k=e.target.closest('.g4 .card,.g5 .card,.tirage .on .card');
+document.addEventListener('click',e=>{const z=$('#zoom'),k=e.target.closest('.g4 .card,.g5 .card');
  if(k){z.replaceChildren(k.cloneNode(true));z.hidden=false}else if(!z.hidden)z.hidden=true});
-/* jeu : boosters (4 / 10 / 20 cartes), cartes débloquées sauvegardées dans localStorage */
-const KEY='cartes-musique-debloquees';
-const lire=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
-const ecrire=o=>{try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}};
-function majJeu(){$('#compte').textContent=`${Object.keys(lire()).length} / ${C.length} cartes débloquées`;if(!$('#coll-z').hidden)collection()}
-function collection(){const o=lire(),L=C.filter(c=>o[c.numero]);
- $('#coll-z').replaceChildren(...(L.length?L.map(c=>{const e=carte(c);if(o[c.numero]>1)e.insertAdjacentHTML('beforeend',`<span class="nb">×${o[c.numero]}</span>`);return e}):[Object.assign(document.createElement('p'),{textContent:"Aucune carte débloquée pour l'instant."})]))}
-function ouvrir(n,tile){tile.classList.add('secoue');
- setTimeout(()=>{tile.classList.remove('secoue');const o=lire(),pool=[...C];
-  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
-  const slots=pool.slice(0,n).map(c=>{const neuf=!o[c.numero];o[c.numero]=(o[c.numero]||0)+1;
-   const s=document.createElement('div');s.className='slot';s.innerHTML='<div class="flip"><div class="dos"><img src="images/logo.png" alt=""></div><div class="face"></div></div>';
-   s.querySelector('.face').append(carte(c));if(neuf)s.querySelector('.face').insertAdjacentHTML('beforeend','<span class="nv">NOUVEAU</span>');
-   s.onclick=()=>s.querySelector('.flip').classList.add('on');return s});
-  ecrire(o);const t=$('#tirage');t.style.setProperty('--n',Math.min(n,5));t.replaceChildren(...slots);
-  $('#zone-t').textContent=`Booster de ${n} cartes`;$('#boosters').hidden=true;$('#zone').hidden=false;majJeu()},650)}
+/* jeu : boosters (4 / 10 / 20 cartes), collection et stats sauvegardées dans localStorage */
+const KEY='cartes-musique-debloquees',KS='cartes-musique-stats';
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}},wr=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch(e){}};
+const lire=()=>rd(KEY);
+function majStats(){const o=lire(),s=rd(KS),u=Object.keys(o).length,tot=Object.values(o).reduce((a,b)=>a+b,0),bo=(s[4]||0)+(s[10]||0)+(s[20]||0),pc=Math.round(u/C.length*100);
+ const th=[['artiste','Artistes'],['titre','Titres'],['album','Albums'],['tout_savoir','Instruments']].map(([t,l])=>{const L=C.filter(c=>c.type===t);return `<div><span>${l}</span><b>${L.filter(c=>o[c.numero]).length} / ${L.length}</b></div>`}).join('');
+ $('#stats').innerHTML=`<div><span>Boosters ouverts</span><b>${bo}</b></div><div><span>Cartes obtenues</span><b>${tot}</b></div><div><span>Cartes débloquées</span><b>${u} / ${C.length}</b></div><div><span>Doublons</span><b>${tot-u}</b></div><div style="grid-column:1/-1"><span>Boosters : 4 cartes ×${s[4]||0} · 10 cartes ×${s[10]||0} · 20 cartes ×${s[20]||0}</span></div>${th}<div class="barre"><i style="width:${pc}%"></i></div><div style="grid-column:1/-1"><span>Complétion</span><b>${pc} %</b></div>`}
+const mkColl=c=>{const o=lire(),e=carte(c);if(!o[c.numero])e.classList.add('lock');else if(o[c.numero]>1)e.insertAdjacentHTML('beforeend',`<span class="nb">×${o[c.numero]}</span>`);return e};
+const coll=livreMaker('#livre2','#pa2','#pn2','#pi2',mkColl,['Ma collection<br>de cartes','Ouvrir ma collection'],()=>` · ${Object.keys(lire()).length} / ${C.length}`);
+function retour(){const st=$('#stage');st.hidden=true;st.replaceChildren();$('#boosters').hidden=false;$('#stats').hidden=false;majStats()}
+function pile(list){let i=0;const st=$('#stage');
+ st.innerHTML='<div class="pile-wrap"><div class="pile"></div><div class="lab"></div><div class="pile-ctr"><span></span><button>Passer</button></div></div>';
+ const P=st.querySelector('.pile'),lab=st.querySelector('.lab'),cpt=st.querySelector('.pile-ctr span');
+ const show=()=>{if(i>=list.length)return fin(list);const {c,neuf,nb}=list[i],rest=list.length-i;
+  P.className='pile'+(rest>1?' r1':'')+(rest>2?' r2':'');const e=carte(c);e.classList.add('cur');if(!i)e.classList.add('fl1');
+  P.replaceChildren(...(rest>1?[(()=>{const x=carte(list[i+1].c);x.classList.add('nxt');return x})()]:[]),e);
+  lab.innerHTML=neuf?'<b class="neuf">NOUVEAU</b>':`<b class="dbl">DOUBLON ×${nb}</b>`;cpt.textContent=`Carte ${i+1} / ${list.length}`};
+ P.onclick=()=>{const e=P.querySelector('.cur');if(!e||e.classList.contains('part'))return;e.classList.add('part');setTimeout(()=>{i++;show()},330)};
+ st.querySelector('.pile-ctr button').onclick=()=>fin(list);show()}
+function fin(list){const nv=list.filter(x=>x.neuf).length,d=list.length-nv;
+ $('#stage').innerHTML=`<div class="fin"><h3>Booster terminé !</h3><p>${list.length} cartes · ${nv} nouvelle${nv>1?'s':''} · ${d} doublon${d>1?'s':''}</p><div class="jeu-top"><button id="enc">Ouvrir un autre booster</button><button id="vc">Voir ma collection</button></div></div>`;
+ majStats();$('#enc').onclick=retour;$('#vc').onclick=()=>{retour();document.querySelector('[data-j=coll]').click()}}
+function ouvrir(n,tile){const o=lire(),s=rd(KS),list=[];
+ for(let k=0;k<n;k++){const c=C[Math.floor(Math.random()*C.length)],neuf=!o[c.numero];o[c.numero]=(o[c.numero]||0)+1;list.push({c,neuf,nb:o[c.numero]})} // doublons possibles
+ s[n]=(s[n]||0)+1;wr(KEY,o);wr(KS,s);
+ $('#boosters').hidden=true;$('#stats').hidden=true;const st=$('#stage');st.hidden=false;
+ st.innerHTML=`<div class="ouv"><div class="booster ${tile.classList[1]} grand">${tile.innerHTML}</div><div class="flash"></div></div>`;
+ const g=st.querySelector('.grand');setTimeout(()=>g.classList.add('secoue'),400);
+ setTimeout(()=>{g.classList.remove('secoue');g.classList.add('dechire');st.querySelector('.flash').classList.add('on')},1300);
+ setTimeout(()=>pile(list),1950)}
 document.querySelectorAll('.booster').forEach(t=>t.onclick=()=>ouvrir(+t.dataset.n,t));
-$('#tous').onclick=()=>document.querySelectorAll('#tirage .flip').forEach((f,i)=>setTimeout(()=>f.classList.add('on'),i*120));
-$('#autre').onclick=()=>{$('#zone').hidden=true;$('#boosters').hidden=false};
-$('#coll').onclick=()=>{const z=$('#coll-z');z.hidden=!z.hidden;$('#coll').textContent=z.hidden?'Ma collection':'Masquer la collection';if(!z.hidden)collection()};
+document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-j]').forEach(x=>x.classList.toggle('on',x===b));
+ $('#j-boost').hidden=b.dataset.j!=='boost';$('#j-coll').hidden=b.dataset.j!=='coll';b.dataset.j==='coll'?coll.init():majStats()});
 $('#reset').onclick=()=>$('#conf').hidden=false;$('#non').onclick=()=>$('#conf').hidden=true;
-$('#oui').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#conf').hidden=true;$('#zone').hidden=true;$('#boosters').hidden=false;majJeu()};
-majJeu();
-const init={album:()=>{$('#livre').append(vue(-1));maj()},tout};
+$('#oui').onclick=()=>{try{localStorage.removeItem(KEY);localStorage.removeItem(KS)}catch(e){}$('#conf').hidden=true;retour();if(!$('#j-coll').hidden)coll.init()};
+majStats();
+const init={album:()=>alb.init(),tout};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('.vue').forEach(v=>v.hidden=v.id!==b.dataset.v);
- const v=b.dataset.v;if(init[v]){init[v]();delete init[v]}if(v==='carrousel')fx();if(v==='jeu')majJeu()});
+ const v=b.dataset.v;if(init[v]){init[v]();delete init[v]}if(v==='carrousel')fx();if(v==='jeu')majStats()});
 </script></body></html>
