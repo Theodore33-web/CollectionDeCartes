@@ -1,0 +1,1 @@
+Deposer dans le meme depot GitHub, dans l'ordre : le CONTENU de chaque dossier (1, 2, 3 puis 4). Chaque dossier contient moins de 100 fichiers. index.html est uniquement dans le dossier 1-artistes.
