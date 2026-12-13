@@ -195,10 +195,13 @@ function pile(list){let i=0,rev=false,nxt=0;const W=10,st=$('#stage');
   e.querySelector('.face').append(carte(list[k].c));if(rev)e.querySelector('.flip').classList.add('on');return e};
  const q=[];for(;nxt<Math.min(W,list.length);nxt++)q.push(mk(nxt));P.append(...q);
  const maj=()=>{const rest=list.length-i;P.className='pile'+(rest>1?' r1':'')+(rest>2?' r2':'');cpt.textContent=`Carte ${i+1} / ${list.length}`;
-  if(!rev){lab.innerHTML='';hint.textContent='Touchez les cartes pour toutes les retourner'}
+  if(!rev){lab.innerHTML='';hint.textContent='Retournement des cartes…'}
   else{const {neuf,nb}=list[i];lab.innerHTML=neuf?'<b class="neuf">NOUVEAU</b>':`<b class="dbl">DOUBLON ×${nb}</b>`;hint.textContent=i<list.length-1?'Touchez pour passer à la suivante':'Touchez pour terminer'}};
+ // toutes les cartes se retournent d'elles-mêmes, en même temps, juste après l'ouverture du booster
+ const reveal=()=>{if(rev||!document.body.contains(P))return;rev=true;q.forEach(e=>e.querySelector('.flip').classList.add('on'));maj()};
+ setTimeout(reveal,450);
  P.onclick=()=>{
-  if(!rev){rev=true;q.forEach(e=>e.querySelector('.flip').classList.add('on'));maj();return}
+  if(!rev){reveal();return}
   const e=q[0];if(!e||e.classList.contains('part'))return;e.classList.add('part');
   setTimeout(()=>{e.remove();q.shift();i++;if(i>=list.length)return fin(list);
    if(nxt<list.length){const n=mk(nxt++);P.append(n);q.push(n)}maj()},330)};
